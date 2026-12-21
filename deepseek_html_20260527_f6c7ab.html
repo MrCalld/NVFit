@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>NVFit — Безопасные тренировки</title>
+    <title>NVFit — Фитнес-платформа</title>
     <style>
         * {
             margin: 0;
@@ -91,6 +91,9 @@
             cursor: pointer;
             transition: 0.2s;
         }
+        .btn-secondary:hover {
+            background: rgba(168, 85, 247, 0.1);
+        }
         .btn-outline {
             background: transparent;
             border: 1px solid rgba(139, 92, 246, 0.5);
@@ -99,6 +102,10 @@
             color: #D1D5DB;
             cursor: pointer;
             transition: 0.2s;
+        }
+        .btn-outline:hover {
+            border-color: #A855F7;
+            color: #A855F7;
         }
         .hero {
             display: flex;
@@ -141,6 +148,16 @@
             margin-bottom: 32px;
             max-width: 500px;
         }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #A855F7;
+        }
         .section {
             padding: 80px 0;
         }
@@ -150,7 +167,7 @@
             margin-bottom: 16px;
             text-align: center;
         }
-        .grid-3 {
+        .grid-3, .trainers-grid, .exercises-grid, .products-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 24px;
@@ -191,27 +208,71 @@
             flex: 1;
             min-width: 220px;
         }
+        .price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #A855F7;
+        }
         .marketplace-buttons {
             display: flex;
             gap: 12px;
             margin-top: 15px;
             flex-wrap: wrap;
-            justify-content: center;
         }
-        .btn-market {
-            background: #1A1A1A;
-            border: 1px solid #A855F7;
-            color: #A855F7;
+        .btn-ozon {
+            background: #005BFF;
+            color: white;
+            border: none;
             padding: 8px 16px;
             border-radius: 30px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-wb {
+            background: #E6007E;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        .social-link {
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .social-ig {
+            background: linear-gradient(135deg, #833AB4, #E4405F, #FD1D1D);
+            color: white;
+        }
+        .social-vk {
+            background: #0077FF;
+            color: white;
+        }
+        .social-tg {
+            background: #0088cc;
+            color: white;
         }
         .form-group {
             margin-bottom: 16px;
         }
-        .form-group input, .form-group select, .form-group textarea {
+        .form-group input, .form-group select {
             width: 100%;
             padding: 14px 18px;
             background: #1A1A1A;
@@ -281,25 +342,27 @@
             font-size: 14px;
             white-space: nowrap;
         }
-        .workout-player {
-            background: #0A0A0A;
-            border-radius: 32px;
-            padding: 30px;
-            text-align: center;
-            margin: 20px 0;
-        }
-        .exercise-timer {
-            font-size: 48px;
-            font-weight: 800;
-            color: #A855F7;
-            margin: 20px 0;
-        }
         footer {
             text-align: center;
             padding: 40px 0;
             border-top: 1px solid #1F1F1F;
             color: #6B7280;
             margin-top: 40px;
+        }
+        .subscription-card {
+            background: linear-gradient(135deg, #1E1B4B, #111);
+            border: 1px solid #A855F7;
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+        }
+        .referral-code {
+            background: #1A1A1A;
+            padding: 15px;
+            border-radius: 16px;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-align: center;
         }
         @media (max-width: 768px) {
             .hero h1 { font-size: 36px; }
@@ -309,16 +372,6 @@
         @media (min-width: 769px) {
             .navbar-bottom { display: none; }
         }
-        .injury-level {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin-top: 10px;
-        }
-        .level-safe { background: #10B981; color: white; }
-        .level-caution { background: #F59E0B; color: white; }
-        .level-restricted { background: #EF4444; color: white; }
     </style>
 </head>
 <body>
@@ -343,19 +396,24 @@
     <div id="homeSection">
         <div class="container hero">
             <div class="hero-content">
-                <div class="hero-badge">⚡ Безопасные тренировки</div>
-                <h1>Тренировки, которые <span>учитывают ваши травмы</span></h1>
-                <p>NVFit — персональный фитнес-коуч, который подбирает упражнения с учётом вашего здоровья. Заполните анкету и начните безопасный путь к цели.</p>
+                <div class="hero-badge">⚡ Фитнес-платформа нового поколения</div>
+                <h1>Тренировки, которые <span>меняют тело</span> и жизнь</h1>
+                <p>NVFit — ваш гид в мире фитнеса. Лучшие упражнения, проверенные партнёры-тренеры и удобные ссылки на спортпит с Ozon и Wildberries.</p>
                 <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                    <button class="btn-primary" onclick="showInjuryForm()">🩺 Заполнить анкету травм</button>
-                    <button class="btn-secondary" onclick="startWorkoutSession()">▶ Начать тренировку</button>
+                    <button class="btn-primary" onclick="startQuickWorkout()">▶ Начать тренировку</button>
+                    <button class="btn-secondary" onclick="showModal('workoutPlan')">📋 Подобрать программу</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><div class="stat-number" id="userCount">0</div><div>пользователей</div></div>
+                    <div class="stat"><div class="stat-number">20+</div><div>партнёров</div></div>
+                    <div class="stat"><div class="stat-number">4.9</div><div>рейтинг</div></div>
                 </div>
             </div>
             <div class="hero-content" style="text-align: center;">
                 <div class="purple-glow">
-                    <span style="font-size: 80px;">🛡️</span>
-                    <p style="margin-top: 20px;">Ваша безопасность — наш приоритет</p>
-                    <p id="userSafetyStatus" style="margin-top: 15px; color:#A855F7;"></p>
+                    <span style="font-size: 80px;">🏋️</span>
+                    <p style="margin-top: 20px;">Партнёрская программа<br>с лучшими тренерами России</p>
+                    <button class="btn-primary" style="margin-top: 20px;" onclick="showModal('healthForm')">Заполнить анкету →</button>
                 </div>
             </div>
         </div>
@@ -364,29 +422,29 @@
             <div class="container">
                 <div class="section-title">Почему выбирают NVFit</div>
                 <div class="grid-3">
-                    <div class="card" onclick="showInjuryForm()"><div class="card-icon">🩺</div><h3>Анкета травм</h3><p>Расскажите о своих ограничениях — мы подберём безопасные упражнения</p></div>
-                    <div class="card"><div class="card-icon">🎥</div><h3>Техника безопасности</h3><p>Каждое упражнение с пояснением правильной техники</p></div>
-                    <div class="card"><div class="card-icon">🎙️</div><h3>Голосовые подсказки</h3><p>Контроль техники в реальном времени</p></div>
+                    <div class="card"><div class="card-icon">🤝</div><h3>Проверенные партнёры</h3><p>Только лучшие тренеры</p></div>
+                    <div class="card"><div class="card-icon">🛍️</div><h3>Удобные покупки</h3><p>Спортпит на Ozon и WB</p></div>
+                    <div class="card"><div class="card-icon">🎙️</div><h3>Голосовые подсказки</h3><p>Контроль техники</p></div>
                 </div>
             </div>
         </div>
 
         <div class="container" style="padding: 40px 0;">
             <h2 style="margin-bottom: 24px;">🤝 Партнёры-тренеры</h2>
-            <div class="grid-3" id="homeTrainers"></div>
+            <div class="trainers-grid" id="homeTrainers"></div>
         </div>
 
-        <div class="container" style="padding: 40px 0 80px;">
+        <div class="container" style="padding: 40px 0;">
             <h2 style="margin-bottom: 24px;">🛒 Спортивное питание</h2>
-            <div class="grid-3" id="homeProducts"></div>
+            <div class="products-grid" id="homeProducts"></div>
         </div>
     </div>
 
-    <!-- Тренеры (без соцсетей) -->
+    <!-- Тренеры -->
     <div id="trainersSection" style="display:none;">
         <div class="container" style="padding: 60px 0;">
             <h2>🤝 Наши партнёры-тренеры</h2>
-            <div id="allTrainersList" class="grid-3" style="margin-top: 30px;"></div>
+            <div id="allTrainersList" class="trainers-grid" style="margin-top: 30px;"></div>
         </div>
     </div>
 
@@ -394,40 +452,52 @@
     <div id="shopSection" style="display:none;">
         <div class="container" style="padding: 60px 0;">
             <h2>🛒 Магазин спортивного питания</h2>
-            <div id="productsList" class="grid-3" style="margin-top: 30px;"></div>
+            <div id="productsList" class="products-grid" style="margin-top: 30px;"></div>
         </div>
     </div>
 
-    <!-- Тренировки с плеером -->
+    <!-- Тренировки -->
     <div id="exercisesSection" style="display:none;">
         <div class="container" style="padding: 60px 0;">
             <h2>💪 Библиотека упражнений</h2>
-            <div id="userLevelDisplay" style="margin-bottom: 20px;"></div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0;">
                 <button class="btn-outline" onclick="filterExercises('all')">Все</button>
                 <button class="btn-outline" onclick="filterExercises('fullbody')">Всё тело</button>
                 <button class="btn-outline" onclick="filterExercises('abs')">Пресс</button>
                 <button class="btn-outline" onclick="filterExercises('legs')">Ноги</button>
                 <button class="btn-outline" onclick="filterExercises('arms')">Руки</button>
-                <button class="btn-outline" onclick="filterExercises('back')">Спина</button>
             </div>
-            <div id="exercisesList" class="grid-3"></div>
+            <div id="exercisesList" class="exercises-grid"></div>
         </div>
     </div>
 
-    <!-- Профиль -->
+    <!-- Профиль (подписки, приглашения) -->
     <div id="profileSection" style="display:none;">
         <div class="container" style="padding: 60px 0;">
             <h2>👤 Мой профиль</h2>
             <div id="profileInfo"></div>
-            <div style="margin-top: 30px;"><button class="btn-outline" onclick="showInjuryForm()">🩺 Заполнить анкету травм</button></div>
-            <button class="btn-outline" onclick="logout()" style="width:100%; margin-top:20px;">🚪 Выйти</button>
+            
+            <div style="margin: 30px 0; padding: 20px; background:#111; border-radius: 20px;">
+                <h3>💎 Моя подписка</h3>
+                <div id="subscriptionInfo"></div>
+                <div id="subscriptionButtons" style="margin-top: 20px;"></div>
+            </div>
+
+            <div style="margin: 30px 0; padding: 20px; background:#111; border-radius: 20px;">
+                <h3>👥 Приглашай друзей!</h3>
+                <p>За каждого друга, который зарегистрируется по твоей ссылке, получишь +7 дней подписки</p>
+                <div class="referral-code" id="referralCode">Загрузка...</div>
+                <button class="btn-secondary" style="margin-top: 15px;" onclick="copyReferralLink()">📋 Скопировать ссылку</button>
+                <p style="margin-top: 15px; color:#9CA3AF;">Приглашено друзей: <span id="referralCount">0</span></p>
+            </div>
+
+            <button class="btn-outline" onclick="logout()" style="width:100%; margin-top:20px;">🚪 Выйти из аккаунта</button>
         </div>
     </div>
 </main>
 
 <footer class="container">
-    <p>© 2025 NVFit — безопасные тренировки с учётом ваших травм.</p>
+    <p>© 2025 NVFit — платформа для поиска партнёров-тренеров и спортивного питания.</p>
 </footer>
 
 <div class="navbar-bottom">
@@ -447,236 +517,40 @@
     // ========== ДАННЫЕ ==========
     let currentUser = JSON.parse(localStorage.getItem('nvfit_currentUser')) || null;
     let users = JSON.parse(localStorage.getItem('nvfit_users')) || [];
-    
-    // Данные о травмах пользователя
-    let userInjuryData = JSON.parse(localStorage.getItem('nvfit_injuryData')) || null;
-    
-    // Тренеры
-    const trainers = [
-        { name: "Анна Смирнова", spec: "Реабилитация, ЛФК", rating: 4.9, avatar: "🧘" },
-        { name: "Дмитрий Волков", spec: "Силовые тренировки", rating: 4.8, avatar: "🏋️" },
-        { name: "Екатерина Морозова", spec: "Йога, стретчинг", rating: 4.9, avatar: "🧘‍♀️" }
+
+    // Партнёры-тренеры
+    const partnerTrainers = [
+        { name: "Анна Смирнова", spec: "Реабилитация, ЛФК", rating: 4.9, avatar: "🧘", instagram: "#", vk: "#", telegram: "#" },
+        { name: "Дмитрий Волков", spec: "Силовые тренировки", rating: 4.8, avatar: "🏋️", instagram: "#", vk: "#", telegram: "#" },
+        { name: "Екатерина Морозова", spec: "Йога, стретчинг", rating: 4.9, avatar: "🧘‍♀️", instagram: "#", vk: "#", telegram: "#" }
     ];
-    
+
     // Товары
     const products = [
-        { name: "Whey Gold", price: "от 3490₽", image: "🥛" },
-        { name: "Омега-3", price: "от 1590₽", image: "💊" },
-        { name: "BCAA", price: "от 2190₽", image: "⚡" }
+        { name: "Whey Gold", price: "от 3490₽", image: "🥛", ozon: "https://ozon.ru", wb: "https://wildberries.ru" },
+        { name: "Омега-3", price: "от 1590₽", image: "💊", ozon: "https://ozon.ru", wb: "https://wildberries.ru" },
+        { name: "BCAA", price: "от 2190₽", image: "⚡", ozon: "https://ozon.ru", wb: "https://wildberries.ru" }
     ];
-    
-    // Базовые упражнения с уровнями безопасности
-    const allExercises = [
-        { name: "Приседания", type: "legs", muscles: "Квадрицепсы, ягодицы", difficulty: "Средний", safeFor: ["none", "back"] },
-        { name: "Отжимания", type: "arms", muscles: "Грудь, трицепс", difficulty: "Средний", safeFor: ["none", "back"] },
-        { name: "Планка", type: "abs", muscles: "Пресс, кор", difficulty: "Простой", safeFor: ["none", "back", "neck"] },
-        { name: "Выпады", type: "legs", muscles: "Ягодицы, бедра", difficulty: "Средний", safeFor: ["none"] },
-        { name: "Подтягивания", type: "back", muscles: "Широчайшие, бицепс", difficulty: "Сложный", safeFor: ["none"] },
-        { name: "Бёрпи", type: "fullbody", muscles: "Всё тело", difficulty: "Сложный", safeFor: ["none"] },
-        { name: "Скручивания", type: "abs", muscles: "Пресс", difficulty: "Простой", safeFor: ["none", "back"] },
-        { name: "Мостик", type: "back", muscles: "Ягодицы, поясница", difficulty: "Простой", safeFor: ["none", "back", "neck"] },
-        { name: "Подъём ног лёжа", type: "abs", muscles: "Нижний пресс", difficulty: "Средний", safeFor: ["none"] },
-        { name: "Разведение рук с резиной", type: "arms", muscles: "Плечи, спина", difficulty: "Простой", safeFor: ["none", "back", "neck"] }
-    ];
-    
-    let workoutCount = parseInt(localStorage.getItem('nvfit_workouts') || '0');
-    let currentWorkout = null;
-    let workoutInterval = null;
 
-    // ========== ФУНКЦИИ ТРАВМ ==========
-    function getInjuryLevel(injuryData) {
-        if (!injuryData) return { level: "unknown", text: "Не определён", className: "level-caution" };
-        const hasSerious = injuryData.spine || injuryData.jointsSevere;
-        const hasModerate = injuryData.knees || injuryData.shoulders;
-        if (hasSerious) return { level: "restricted", text: "🔴 Ограниченный режим", className: "level-restricted" };
-        if (hasModerate) return { level: "caution", text: "🟡 Требуется осторожность", className: "level-caution" };
-        return { level: "safe", text: "🟢 Полная безопасность", className: "level-safe" };
+    // Упражнения
+    const exercises = [
+        { name: "Приседания", type: "legs", muscles: "Квадрицепсы, ягодицы", difficulty: "Средний" },
+        { name: "Отжимания", type: "arms", muscles: "Грудь, трицепс", difficulty: "Средний" },
+        { name: "Планка", type: "abs", muscles: "Пресс, кор", difficulty: "Простой" },
+        { name: "Выпады", type: "legs", muscles: "Ягодицы, бедра", difficulty: "Средний" },
+        { name: "Бёрпи", type: "fullbody", muscles: "Всё тело", difficulty: "Сложный" }
+    ];
+
+    let workoutCount = parseInt(localStorage.getItem('nvfit_workouts') || '0');
+
+    // ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ==========
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 2000);
     }
-    
-    function getSafeExercises() {
-        if (!userInjuryData) return allExercises;
-        const level = getInjuryLevel(userInjuryData).level;
-        if (level === "safe") return allExercises;
-        if (level === "caution") {
-            return allExercises.filter(ex => ex.safeFor.includes("back") || ex.safeFor.includes("neck"));
-        }
-        return allExercises.filter(ex => ex.safeFor.includes("none"));
-    }
-    
-    function showInjuryForm() {
-        document.getElementById('modalContent').innerHTML = `
-            <h2>🩺 Анкета здоровья</h2>
-            <p style="color:#9CA3AF; margin-bottom:20px;">Расскажите о своих травмах — мы подберём безопасные упражнения</p>
-            <div class="form-group"><label>Есть ли проблемы со спиной?</label><select id="injurySpine"><option value="false">Нет</option><option value="true">Да</option></select></div>
-            <div class="form-group"><label>Проблемы с коленями?</label><select id="injuryKnees"><option value="false">Нет</option><option value="true">Да</option></select></div>
-            <div class="form-group"><label>Проблемы с плечами?</label><select id="injuryShoulders"><option value="false">Нет</option><option value="true">Да</option></select></div>
-            <div class="form-group"><label>Серьёзные травмы суставов?</label><select id="injuryJointsSevere"><option value="false">Нет</option><option value="true">Да</option></select></div>
-            <button class="btn-primary" style="width:100%; margin-top:20px;" onclick="saveInjuryData()">Сохранить и подобрать тренировки</button>
-        `;
-        if (userInjuryData) {
-            setTimeout(() => {
-                if(document.getElementById('injurySpine')) document.getElementById('injurySpine').value = userInjuryData.spine;
-                if(document.getElementById('injuryKnees')) document.getElementById('injuryKnees').value = userInjuryData.knees;
-                if(document.getElementById('injuryShoulders')) document.getElementById('injuryShoulders').value = userInjuryData.shoulders;
-                if(document.getElementById('injuryJointsSevere')) document.getElementById('injuryJointsSevere').value = userInjuryData.jointsSevere;
-            }, 50);
-        }
-        document.getElementById('modal').style.display = 'flex';
-    }
-    
-    function saveInjuryData() {
-        userInjuryData = {
-            spine: document.getElementById('injurySpine').value === 'true',
-            knees: document.getElementById('injuryKnees').value === 'true',
-            shoulders: document.getElementById('injuryShoulders').value === 'true',
-            jointsSevere: document.getElementById('injuryJointsSevere').value === 'true'
-        };
-        localStorage.setItem('nvfit_injuryData', JSON.stringify(userInjuryData));
-        closeModal();
-        showToast('Анкета сохранена! Тренировки подобраны с учётом ваших травм');
-        updateSafetyDisplay();
-        if (document.getElementById('exercisesSection').style.display !== 'none') renderExercises('all');
-    }
-    
-    function updateSafetyDisplay() {
-        const level = getInjuryLevel(userInjuryData);
-        const statusElement = document.getElementById('userSafetyStatus');
-        if (statusElement) statusElement.innerHTML = `<span class="injury-level ${level.className}">${level.text}</span>`;
-        const levelDisplay = document.getElementById('userLevelDisplay');
-        if (levelDisplay) levelDisplay.innerHTML = `<div class="injury-level ${level.className}" style="display:inline-block;">${level.text}</div>`;
-    }
-    
-    // ========== ТРЕНИРОВКИ И ПЛЕЕР ==========
-    function startWorkoutSession() {
-        const safeExercises = getSafeExercises();
-        if (safeExercises.length === 0) {
-            showToast('Нет доступных упражнений. Заполните анкету заново');
-            return;
-        }
-        currentWorkout = { exercises: safeExercises.slice(0, 5), currentIndex: 0 };
-        showWorkoutPlayer();
-    }
-    
-    function showWorkoutPlayer() {
-        const exercise = currentWorkout.exercises[currentWorkout.currentIndex];
-        let timer = 30;
-        document.getElementById('modalContent').innerHTML = `
-            <div class="workout-player">
-                <h2>🏋️ ${exercise.name}</h2>
-                <div style="font-size: 64px; margin: 20px 0;">${exercise.type === 'abs' ? '🔄' : exercise.type === 'legs' ? '🦵' : exercise.type === 'arms' ? '💪' : '🏃'}</div>
-                <p style="color:#9CA3AF;">${exercise.muscles}</p>
-                <div class="exercise-timer" id="workoutTimer">00:30</div>
-                <button class="btn-primary" id="nextExerciseBtn" style="display:none;" onclick="nextExercise()">Следующее упражнение →</button>
-                <button class="btn-secondary" onclick="closeModal()">❌ Завершить</button>
-            </div>
-        `;
-        document.getElementById('modal').style.display = 'flex';
-        startTimer(30);
-    }
-    
-    function startTimer(seconds) {
-        let timeLeft = seconds;
-        const timerElement = document.getElementById('workoutTimer');
-        if (workoutInterval) clearInterval(workoutInterval);
-        workoutInterval = setInterval(() => {
-            if (timeLeft <= 0) {
-                clearInterval(workoutInterval);
-                if (timerElement) timerElement.textContent = "✅ ГОТОВО!";
-                const nextBtn = document.getElementById('nextExerciseBtn');
-                if (nextBtn) nextBtn.style.display = 'block';
-                workoutCount++;
-                localStorage.setItem('nvfit_workouts', workoutCount);
-            } else {
-                timeLeft--;
-                const mins = Math.floor(timeLeft / 60);
-                const secs = timeLeft % 60;
-                if (timerElement) timerElement.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
-            }
-        }, 1000);
-    }
-    
-    function nextExercise() {
-        if (workoutInterval) clearInterval(workoutInterval);
-        currentWorkout.currentIndex++;
-        if (currentWorkout.currentIndex >= currentWorkout.exercises.length) {
-            closeModal();
-            showToast(`🎉 Тренировка завершена! +1 тренировка. Всего: ${workoutCount}`);
-        } else {
-            showWorkoutPlayer();
-        }
-    }
-    
-    // ========== АВТОРИЗАЦИЯ ==========
-    function showAuthModal() {
-        document.getElementById('modalContent').innerHTML = `
-            <h2>Добро пожаловать</h2>
-            <div style="margin: 20px 0;">
-                <button class="btn-primary" style="width:100%; margin-bottom:10px;" onclick="showLogin()">Вход</button>
-                <button class="btn-secondary" style="width:100%;" onclick="showRegister()">Регистрация</button>
-            </div>
-        `;
-        document.getElementById('modal').style.display = 'flex';
-    }
-    
-    function showLogin() {
-        document.getElementById('modalContent').innerHTML = `
-            <h2>Вход</h2>
-            <div class="form-group"><input type="email" id="loginEmail" placeholder="Email"></div>
-            <div class="form-group"><input type="password" id="loginPassword" placeholder="Пароль"></div>
-            <button class="btn-primary" style="width:100%;" onclick="login()">Войти</button>
-            <p style="margin-top:15px; text-align:center;"><a onclick="showRegister()" style="color:#A855F7; cursor:pointer;">Регистрация</a></p>
-        `;
-    }
-    
-    function showRegister() {
-        document.getElementById('modalContent').innerHTML = `
-            <h2>Регистрация</h2>
-            <div class="form-group"><input type="text" id="regName" placeholder="Имя"></div>
-            <div class="form-group"><input type="email" id="regEmail" placeholder="Email"></div>
-            <div class="form-group"><input type="password" id="regPassword" placeholder="Пароль"></div>
-            <button class="btn-primary" style="width:100%;" onclick="register()">Зарегистрироваться</button>
-            <p style="margin-top:15px; text-align:center;"><a onclick="showLogin()" style="color:#A855F7; cursor:pointer;">Уже есть аккаунт</a></p>
-        `;
-    }
-    
-    function register() {
-        const name = document.getElementById('regName').value;
-        const email = document.getElementById('regEmail').value;
-        const password = document.getElementById('regPassword').value;
-        if (!name || !email || !password) { showToast('Заполните все поля'); return; }
-        if (users.find(u => u.email === email)) { showToast('Email уже существует'); return; }
-        currentUser = { id: Date.now(), name, email, password };
-        users.push(currentUser);
-        localStorage.setItem('nvfit_users', JSON.stringify(users));
-        localStorage.setItem('nvfit_currentUser', JSON.stringify(currentUser));
-        closeModal();
-        updateUI();
-        showToast(`Добро пожаловать, ${name}! Заполните анкету травм`);
-        showInjuryForm();
-    }
-    
-    function login() {
-        const email = document.getElementById('loginEmail').value;
-        const password = document.getElementById('loginPassword').value;
-        const user = users.find(u => u.email === email && u.password === password);
-        if (user) {
-            currentUser = user;
-            localStorage.setItem('nvfit_currentUser', JSON.stringify(currentUser));
-            closeModal();
-            updateUI();
-            showToast(`С возвращением, ${user.name}!`);
-        } else { showToast('Неверный email или пароль'); }
-    }
-    
-    function logout() {
-        currentUser = null;
-        localStorage.removeItem('nvfit_currentUser');
-        updateUI();
-        showSection('home');
-        showToast('Вы вышли');
-    }
-    
-    // ========== ОТОБРАЖЕНИЕ ==========
+
     function updateUI() {
         if (currentUser) {
             document.getElementById('userNameDisplay').textContent = currentUser.name;
@@ -687,87 +561,284 @@
             document.getElementById('authBtn').textContent = 'Войти';
             document.getElementById('authBtn').onclick = () => showAuthModal();
         }
-        updateSafetyDisplay();
+        document.getElementById('userCount').textContent = users.length;
+        if (document.getElementById('profileSection').style.display !== 'none') renderProfile();
     }
-    
-    function renderProfile() {
-        if (!currentUser) {
-            document.getElementById('profileInfo').innerHTML = '<p>Войдите в аккаунт</p>';
+
+    // ========== РЕГИСТРАЦИЯ / ВХОД ==========
+    function showAuthModal() {
+        document.getElementById('modalContent').innerHTML = `
+            <h2>Добро пожаловать в NVFit</h2>
+            <div style="margin: 20px 0;">
+                <button class="btn-primary" style="width:100%; margin-bottom:10px;" onclick="showLogin()">Вход</button>
+                <button class="btn-secondary" style="width:100%;" onclick="showRegister()">Регистрация</button>
+            </div>
+        `;
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function showLogin() {
+        document.getElementById('modalContent').innerHTML = `
+            <h2>Вход в NVFit</h2>
+            <div class="form-group"><input type="email" id="loginEmail" placeholder="Email"></div>
+            <div class="form-group"><input type="password" id="loginPassword" placeholder="Пароль"></div>
+            <button class="btn-primary" style="width:100%;" onclick="login()">Войти</button>
+            <p style="margin-top:15px; text-align:center;"><a onclick="showRegister()" style="color:#A855F7; cursor:pointer;">Нет аккаунта? Зарегистрироваться</a></p>
+        `;
+    }
+
+    function showRegister() {
+        document.getElementById('modalContent').innerHTML = `
+            <h2>Регистрация</h2>
+            <div class="form-group"><input type="text" id="regName" placeholder="Имя"></div>
+            <div class="form-group"><input type="email" id="regEmail" placeholder="Email"></div>
+            <div class="form-group"><input type="password" id="regPassword" placeholder="Пароль"></div>
+            <div class="form-group"><input type="text" id="regReferral" placeholder="Реферальный код (если есть)"></div>
+            <button class="btn-primary" style="width:100%;" onclick="register()">Зарегистрироваться</button>
+            <p style="margin-top:15px; text-align:center;"><a onclick="showLogin()" style="color:#A855F7; cursor:pointer;">Уже есть аккаунт? Войти</a></p>
+        `;
+    }
+
+    function generateReferralCode() {
+        return Math.random().toString(36).substring(2, 10).toUpperCase();
+    }
+
+    function register() {
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+        const referralCode = document.getElementById('regReferral').value;
+
+        if (!name || !email || !password) {
+            showToast('Заполните все поля');
             return;
         }
-        const level = getInjuryLevel(userInjuryData);
+        if (users.find(u => u.email === email)) {
+            showToast('Пользователь с таким email уже существует');
+            return;
+        }
+
+        let referrer = null;
+        if (referralCode) {
+            referrer = users.find(u => u.referralCode === referralCode);
+            if (referrer) {
+                // Начисляем +7 дней рефереру
+                const expiry = new Date(referrer.subscriptionExpiry);
+                expiry.setDate(expiry.getDate() + 7);
+                referrer.subscriptionExpiry = expiry.toISOString();
+                referrer.referralCount = (referrer.referralCount || 0) + 1;
+                localStorage.setItem('nvfit_users', JSON.stringify(users));
+                showToast(`Вы приглашены пользователем ${referrer.name}! Ему начислено +7 дней`);
+            }
+        }
+
+        const newUser = {
+            id: Date.now(),
+            name, email, password,
+            referralCode: generateReferralCode(),
+            referralCount: 0,
+            referredBy: referrer ? referrer.email : null,
+            subscriptionStatus: 'trial',
+            subscriptionExpiry: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+            subscriptionType: 'trial'
+        };
+        users.push(newUser);
+        currentUser = newUser;
+        localStorage.setItem('nvfit_users', JSON.stringify(users));
+        localStorage.setItem('nvfit_currentUser', JSON.stringify(currentUser));
+        closeModal();
+        updateUI();
+        showToast(`Добро пожаловать, ${name}! У вас активна пробная подписка на 14 дней`);
+    }
+
+    function login() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const user = users.find(u => u.email === email && u.password === password);
+        if (user) {
+            currentUser = user;
+            localStorage.setItem('nvfit_currentUser', JSON.stringify(currentUser));
+            closeModal();
+            updateUI();
+            showToast(`С возвращением, ${user.name}!`);
+        } else {
+            showToast('Неверный email или пароль');
+        }
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('nvfit_currentUser');
+        updateUI();
+        showSection('home');
+        showToast('Вы вышли из аккаунта');
+    }
+
+    // ========== ПОДПИСКИ ==========
+    function checkSubscriptionStatus() {
+        if (!currentUser) return false;
+        const expiry = new Date(currentUser.subscriptionExpiry);
+        if (expiry > new Date()) return true;
+        currentUser.subscriptionStatus = 'expired';
+        localStorage.setItem('nvfit_users', JSON.stringify(users));
+        localStorage.setItem('nvfit_currentUser', JSON.stringify(currentUser));
+        return false;
+    }
+
+    function subscribe(type, days, price) {
+        if (!currentUser) {
+            showToast('Сначала войдите в аккаунт');
+            showAuthModal();
+            return;
+        }
+        const expiry = new Date(currentUser.subscriptionExpiry);
+        if (expiry < new Date()) {
+            currentUser.subscriptionExpiry = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+        } else {
+            expiry.setDate(expiry.getDate() + days);
+            currentUser.subscriptionExpiry = expiry.toISOString();
+        }
+        currentUser.subscriptionStatus = 'active';
+        currentUser.subscriptionType = type;
+        localStorage.setItem('nvfit_users', JSON.stringify(users));
+        localStorage.setItem('nvfit_currentUser', JSON.stringify(currentUser));
+        showToast(`Оплачено ${price}₽! Подписка активна до ${new Date(currentUser.subscriptionExpiry).toLocaleDateString()}`);
+        renderProfile();
+    }
+
+    // ========== РЕФЕРАЛЬНАЯ СИСТЕМА ==========
+    function copyReferralLink() {
+        if (!currentUser) return;
+        const link = `${window.location.origin}${window.location.pathname}?ref=${currentUser.referralCode}`;
+        navigator.clipboard.writeText(link);
+        showToast('Ссылка скопирована! Поделитесь с друзьями');
+    }
+
+    // Обработка реферальной ссылки при загрузке
+    function handleReferralLink() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const refCode = urlParams.get('ref');
+        if (refCode && !currentUser) {
+            localStorage.setItem('nvfit_pendingRef', refCode);
+            showToast('Зарегистрируйтесь, чтобы получить бонус!');
+        }
+        const pendingRef = localStorage.getItem('nvfit_pendingRef');
+        if (pendingRef && document.getElementById('regReferral')) {
+            document.getElementById('regReferral').value = pendingRef;
+            localStorage.removeItem('nvfit_pendingRef');
+        }
+    }
+
+    // ========== ПРОФИЛЬ ==========
+    function renderProfile() {
+        if (!currentUser) {
+            document.getElementById('profileInfo').innerHTML = '<p>Войдите в аккаунт, чтобы увидеть профиль</p>';
+            document.getElementById('subscriptionInfo').innerHTML = '';
+            document.getElementById('subscriptionButtons').innerHTML = '';
+            document.getElementById('referralCode').textContent = '---';
+            document.getElementById('referralCount').textContent = '0';
+            return;
+        }
+        const isActive = checkSubscriptionStatus();
+        const expiryDate = new Date(currentUser.subscriptionExpiry).toLocaleDateString();
         document.getElementById('profileInfo').innerHTML = `
             <div style="background:#111; padding:20px; border-radius:20px;">
                 <p><strong>👤 Имя:</strong> ${currentUser.name}</p>
                 <p><strong>📧 Email:</strong> ${currentUser.email}</p>
-                <p><strong>🏆 Тренировок:</strong> ${workoutCount}</p>
-                <p><strong>🩺 Статус безопасности:</strong> <span class="injury-level ${level.className}">${level.text}</span></p>
+                <p><strong>🏆 Тренировок выполнено:</strong> ${workoutCount}</p>
             </div>
         `;
+        document.getElementById('subscriptionInfo').innerHTML = `
+            <div class="${isActive ? 'subscription-card' : ''}" style="padding:15px; background:#1a1a1a; border-radius:16px;">
+                <p><strong>Статус:</strong> ${isActive ? '✅ Активна' : '❌ Неактивна'}</p>
+                <p><strong>Тип:</strong> ${currentUser.subscriptionType === 'trial' ? 'Пробная (14 дней)' : currentUser.subscriptionType === 'month' ? 'Месячная' : 'Годовая'}</p>
+                <p><strong>Действует до:</strong> ${expiryDate}</p>
+            </div>
+        `;
+        if (!isActive || currentUser.subscriptionType === 'expired') {
+            document.getElementById('subscriptionButtons').innerHTML = `
+                <button class="btn-primary" onclick="subscribe('month', 30, 499)">💜 Месяц — 499₽</button>
+                <button class="btn-secondary" style="margin-left:10px;" onclick="subscribe('year', 365, 4490)">💎 Год — 4490₽</button>
+            `;
+        } else {
+            document.getElementById('subscriptionButtons').innerHTML = `<p style="color:#A855F7;">🎉 Спасибо, что с нами!</p>`;
+        }
+        document.getElementById('referralCode').textContent = currentUser.referralCode;
+        document.getElementById('referralCount').textContent = currentUser.referralCount || 0;
     }
-    
+
+    // ========== ОТОБРАЖЕНИЕ КОНТЕНТА ==========
     function showSection(section) {
         document.getElementById('homeSection').style.display = section === 'home' ? 'block' : 'none';
         document.getElementById('trainersSection').style.display = section === 'trainers' ? 'block' : 'none';
         document.getElementById('shopSection').style.display = section === 'shop' ? 'block' : 'none';
         document.getElementById('exercisesSection').style.display = section === 'exercises' ? 'block' : 'none';
         document.getElementById('profileSection').style.display = section === 'profile' ? 'block' : 'none';
-        if (section === 'trainers') renderTrainers();
+        if (section === 'trainers') renderAllTrainers();
         if (section === 'shop') renderProducts();
         if (section === 'exercises') renderExercises('all');
         if (section === 'profile') renderProfile();
     }
-    
-    function renderTrainers() {
-        const html = trainers.map(t => `<div class="trainer-card"><div style="font-size:48px;">${t.avatar}</div><h3>${t.name}</h3><p>⭐ ${t.rating} • ${t.spec}</p><p style="color:#A855F7;">Онлайн-консультации</p></div>`).join('');
-        document.getElementById('allTrainersList').innerHTML = html;
-        document.getElementById('homeTrainers').innerHTML = trainers.slice(0,3).map(t => `<div class="trainer-card"><div style="font-size:40px;">${t.avatar}</div><h3>${t.name}</h3><p>⭐ ${t.rating}</p></div>`).join('');
+
+    function renderAllTrainers() {
+        document.getElementById('allTrainersList').innerHTML = partnerTrainers.map(t => `
+            <div class="trainer-card">
+                <div style="font-size:48px;">${t.avatar}</div>
+                <h3>${t.name}</h3>
+                <p>⭐ ${t.rating} • ${t.spec}</p>
+                <div class="social-links">
+                    <a href="${t.instagram}" target="_blank" class="social-link social-ig">Instagram</a>
+                    <a href="${t.vk}" target="_blank" class="social-link social-vk">VK</a>
+                    <a href="${t.telegram}" target="_blank" class="social-link social-tg">Telegram</a>
+                </div>
+            </div>
+        `).join('');
     }
-    
+
     function renderProducts() {
-        const html = products.map(p => `<div class="product-card"><div style="font-size:48px;">${p.image}</div><h3>${p.name}</h3><p class="price">${p.price}</p><div class="marketplace-buttons"><button class="btn-market" onclick="showToast('Переход на маркетплейс')">Купить</button></div></div>`).join('');
-        document.getElementById('productsList').innerHTML = html;
-        document.getElementById('homeProducts').innerHTML = products.slice(0,3).map(p => `<div class="product-card"><div style="font-size:32px;">${p.image}</div><h3>${p.name}</h3><p class="price">${p.price}</p><button class="btn-market" onclick="showToast('Переход на маркетплейс')">Купить</button></div>`).join('');
+        document.getElementById('productsList').innerHTML = products.map(p => `
+            <div class="product-card">
+                <div style="font-size:48px;">${p.image}</div>
+                <h3>${p.name}</h3>
+                <p class="price">${p.price}</p>
+                <div class="marketplace-buttons">
+                    <a href="${p.ozon}" target="_blank" class="btn-ozon">Купить на Ozon</a>
+                    <a href="${p.wb}" target="_blank" class="btn-wb">Купить на WB</a>
+                </div>
+            </div>
+        `).join('');
     }
-    
+
     function renderExercises(type) {
-        const safeExercises = getSafeExercises();
-        let filtered = type === 'all' ? safeExercises : safeExercises.filter(e => e.type === type);
+        let filtered = type === 'all' ? exercises : exercises.filter(e => e.type === type);
         document.getElementById('exercisesList').innerHTML = filtered.map(e => `
             <div class="exercise-card">
                 <div style="font-size:32px;">${e.type === 'abs' ? '🔄' : e.type === 'legs' ? '🦵' : e.type === 'arms' ? '💪' : '🏃'}</div>
                 <h3>${e.name}</h3>
                 <p style="color:#9CA3AF;">${e.muscles}</p>
-                <p style="color:#A855F7;">${e.difficulty}</p>
-                <button class="btn-primary" style="margin-top:10px; padding:8px;" onclick="startSingleExercise('${e.name}')">▶ Выполнить</button>
+                <button class="btn-cart" onclick="startExercise('${e.name}')">Выполнить</button>
             </div>
         `).join('');
     }
-    
-    function startSingleExercise(name) {
-        const exercise = getSafeExercises().find(e => e.name === name);
-        if (!exercise) return;
-        currentWorkout = { exercises: [exercise], currentIndex: 0 };
-        showWorkoutPlayer();
-    }
-    
     function filterExercises(type) { renderExercises(type); }
-    function closeModal() { 
-        if (workoutInterval) clearInterval(workoutInterval);
-        document.getElementById('modal').style.display = 'none'; 
+    function startExercise(name) { workoutCount++; localStorage.setItem('nvfit_workouts', workoutCount); showToast(`🏆 ${name} — отлично! +1 тренировка`); renderProfile(); }
+    function startQuickWorkout() { startExercise('Быстрая тренировка'); }
+    function showModal(type) { /* модалки для анкеты и подбора */ closeModal(); showToast('Функция в разработке'); }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+    // ========== ЗАГРУЗКА ==========
+    function renderHome() {
+        document.getElementById('homeTrainers').innerHTML = partnerTrainers.slice(0,3).map(t => `
+            <div class="trainer-card"><div style="font-size:40px;">${t.avatar}</div><h3>${t.name}</h3><p>⭐ ${t.rating} • ${t.spec}</p><div class="social-links"><a href="${t.instagram}" target="_blank" class="social-link social-ig">Instagram</a></div></div>
+        `).join('');
+        document.getElementById('homeProducts').innerHTML = products.slice(0,3).map(p => `
+            <div class="product-card"><div style="font-size:32px;">${p.image}</div><h3>${p.name}</h3><p class="price">${p.price}</p><div class="marketplace-buttons"><a href="${p.ozon}" target="_blank" class="btn-ozon">Купить</a></div></div>
+        `).join('');
     }
-    function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.style.display = 'block';
-        setTimeout(() => toast.style.display = 'none', 2000);
-    }
-    
-    // Инициализация
-    renderTrainers();
-    renderProducts();
-    if (localStorage.getItem('nvfit_injuryData')) userInjuryData = JSON.parse(localStorage.getItem('nvfit_injuryData'));
+
+    renderHome();
     updateUI();
+    handleReferralLink();
     showSection('home');
 </script>
 </body>
